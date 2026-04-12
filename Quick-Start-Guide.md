@@ -56,8 +56,8 @@ If you still need to know how to do it then:
 ## Antimatter's features
 Now that we're done installing the software, it is time to actually learn how does it work. From what you can see, we have a few buttons on the main screen. Definitely not something intimidating for a developer, you have your code editor, a sidebar for common actions, and a top bar for less-common but useful functions organized in groups to keep the interface clean.
 
-<img width="1000" height="600" alt="Main" src="https://github.com/user-attachments/assets/809f3030-0daa-44c1-ace8-5dddbe035a0d" />
-<img width="1000" height="600" alt="extra" src="https://github.com/user-attachments/assets/6d909214-08b4-4f90-8031-3c44b54816f3" />
+<img alt="Main" src="https://github.com/user-attachments/assets/809f3030-0daa-44c1-ace8-5dddbe035a0d" />
+<img alt="extra" src="https://github.com/user-attachments/assets/6d909214-08b4-4f90-8031-3c44b54816f3" />
 
 1. Code Editor
 2. Side bar
@@ -67,7 +67,7 @@ Now that we're done installing the software, it is time to actually learn how do
 6. Issues window
 
 ### Side bar
-<img width="1000" height="600" alt="side" src="https://github.com/user-attachments/assets/6771fc3d-7d54-4572-8c66-bddb62b92939" />
+<img alt="side" src="https://github.com/user-attachments/assets/6771fc3d-7d54-4572-8c66-bddb62b92939" />
 
 
 On the side bar, we have 7 buttons.
