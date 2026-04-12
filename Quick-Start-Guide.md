@@ -33,12 +33,13 @@ Anyways, here are the steps you need to take in order to install Antimatter on y
 6. If you you want to have Antimatter as a clickable icon inside your applications menu, make a new script inside `~/.local/share/applications/` and name it `antimatter.desktop`. Then paste the following: _(This step is Optional)_
 ```desktop
 [Desktop Entry]
-Name=Antimatter IDE
-Exec=(path to the executable made with pyinstaller)
-Icon=(path to the AppIcon.png file)
-Terminal=false
 Type=Application
-Categories=Development;IDE
+Name=Antimatter
+Exec=/home/rocky/.Antimatter/Application/Antimatter
+Icon=/home/rocky/.Antimatter/Application/AppIcon.png
+Terminal=false
+StartupWMClass=Comical
+Category=Development;IDE
 ```
 
 ### For Microsoft Windows
