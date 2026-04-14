@@ -28,7 +28,7 @@ Anyways, here are the steps you need to take in order to install Antimatter on y
 3. Once you got the files, move them wherever you want or keep them where they are. It doesn't matter just open the source code's folder and open a new terminal inside that directory.
 4. Inside that terminal, install the required dependencies by running the following command: `pip install pyinstaller customtkinter pyflakes pillow tkterminal CTkMenuBar pypresence pyperclip toml`. There might be missing dependencies so make sure to try and lauch "main.py" to make sure you have everything.
 
-5. Then run this command: `pyinstaller --noconfirm --onefile --windowed --name "Antimatter" --icon '/path/to/AppIcon.png' --add-data '/path/to/colorschemes:colorschemes' --hidden-import="PIL._tkinter_finder" '/path/to/main.py'`. Replace `/path/to/` with the actual path to "AppIcon.png", the "colorschemes" folder and to "main.py". _(This step is Optional)_
+5. Then run this command: `pyinstaller --noconfirm --onefile --windowed --name "Antimatter" --icon 'AppIcon.png' --add-data 'colorschemes:colorschemes' --add-data 'copy:.'  --add-data 'paste:.'  --add-data 'term:.'  --add-data 'code:.'  --add-data 'cut:.'  --add-data 'issues:.'  --add-data 'redo:.' --hidden-import="PIL._tkinter_finder" 'main.py'`._(This step is Optional)_
 
 6. If you you want to have Antimatter as a clickable icon inside your applications menu, make a new script inside `~/.local/share/applications/` and name it `antimatter.desktop`. Then paste the following: _(This step is Optional)_
 ```desktop
