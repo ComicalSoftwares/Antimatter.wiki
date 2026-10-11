@@ -7,13 +7,19 @@ Welcome to **Antimatter**, the lightweight and blazing fast IDE made for python 
 Well, turns out you don't need to be a genius to understand how it works. I've taken the time to make Antimatter as user-friendly as possible, as well as documenting every single function and explaining their jobs.
 
 > [!WARNING]
-> Since the software is still in its early Alpha stage, it is better to use it for non-important projects as the IDE can be sometimes unstable or have bugs we didn't notice. Expect a slight learning curve for streamlined workflow.
+> Since the software is still in it's early Alpha stage, it is better to use it for non-important projects as the IDE could have missing features depending on your workflow or just be straight unstable or have bugs we didn't notice/fix yet. Also expect a slight learning curve for streamlined workflow.
 
-## Installation
-To get started, you need to install Antimatter. This changes radically depending on your operating system (Windows, Linux).
+# Installation
+To get started, you need to install Antimatter. This changes radically depending on your operating system (Windows / Linux).
+
+> [!NOTE]
+> We don't support macOS, so there is no information about how to install/build from source the IDE on that OS.
+> 
+> You can still try figuring it out. But we won't provide any form of support and any bug report from that OS will not be taken into consideration.
 
 ### For Linux
-On Linux, you can build the software from source. This can take a bit of time, but we're working on making an installer to do it for you in order to save you time, it is expected to see the installer being bundled with the next versions of Antimatter soon (Maybe when we pass to the beta stage or later). A Flatpak version of the application will also come soon, but we need to make sure Antimatter isn't too buggy before submitting the build to Flathub.
+
+On Linux, you can build the software from source. This can take a bit of time, but we're working on making an installer to do it for you in order to save you time, it is expected to see the installer being bundled with the next versions of Antimatter soon (Maybe when we pass to the beta stage or later). A Flatpak version of the application will also come soon once the IDE finally reaches the Beta stage.
 
 Anyways, here are the steps you need to take in order to install Antimatter on your Linux distribution:
 
@@ -26,7 +32,13 @@ Anyways, here are the steps you need to take in order to install Antimatter on y
 2. After installing Git, clone the repository using the following command: `git clone https://github.com/ComicalSoftwares/Antimatter.git`
     > If you downloaded the source code manually from Github, simply unzip the .zip file you got.
 3. Once you got the files, move them wherever you want or keep them where they are. It doesn't matter just open the source code's folder and open a new terminal inside that directory.
-4. Inside that terminal, install the required dependencies by running the following command: `pip install pyinstaller customtkinter pyflakes Pillow CTkMenuBar pypresence chlorophyll`. There might be missing dependencies so make sure to try and launch "main.py" to make sure you have everything.
+4. Inside that terminal, install the required dependencies by running the following command: 
+
+```bash
+pip install pyinstaller PyQt6 pyflakes Pillow pypresence
+```
+
+There might be missing dependencies so make sure to try and launch "main.py" to make sure you have everything.
 5. If you you want to have Antimatter as a clickable icon inside your applications menu, make a new script inside `~/.local/share/applications/` and name it `Antimatter.desktop`. Then paste the following: _(This step is Optional)_
 ```desktop
 [Desktop Entry]
@@ -35,7 +47,7 @@ Name=Antimatter
 Exec=python3 /home/YOU/Antimatter/Application/main.py # Replace this line by the path to main.py
 Icon=/home/YOU/Antimatter/Application/AppIcon.png # Replace this line by the path to AppIcon.png
 Terminal=false
-StartupWMClass=Comical
+StartupWMClass=com.comicalsoftwares.antimatter
 Category=Development;IDE
 ```
 You can also simply use the one inside the cloned folder, just make sure to move it to this directory `~/.local/share/applications/`
@@ -53,50 +65,39 @@ If you still need to know how to do it then:
 6. Follow the on-screen instructions and wait for the installation to finish. It shouldn't be too hard.
 
 ## Antimatter's features
-Now that we're done installing the software, it is time to actually learn how does it work. From what you can see, we have a few buttons on the main screen. Definitely not something intimidating for a developer, you have your code editor, a sidebar for common actions, and a top bar for less-common but useful functions organized in groups to keep the interface clean.
+Now that we're done installing the software, it is time to actually learn how does it work. From what you can see, we have a code editor, tabs so you can quickly switch from file to file, and a file manager. Also let's not forget the top bar
 
-<img alt="Main" src="https://github.com/user-attachments/assets/809f3030-0daa-44c1-ace8-5dddbe035a0d" />
-<img alt="extra" src="https://github.com/user-attachments/assets/6d909214-08b4-4f90-8031-3c44b54816f3" />
+<img width="1920" height="680" alt="image" src="https://github.com/user-attachments/assets/477675be-ef72-48d5-b032-59e98b7b3505" />
 
-1. Code Editor
-2. Side bar
-3. Top bar
-4. Terminal
-5. Terminal window
-6. Issues window
+On the top bar, we have 4 dropdown buttons, if you click one of them, a group of other buttons will appear in a spare menu.
 
-### Side bar
-<img alt="side" src="https://github.com/user-attachments/assets/6771fc3d-7d54-4572-8c66-bddb62b92939" />
-
-
-On the side bar, we have 7 buttons.
-1. **Undo**.
-2. **Redo**.
-3. **Copy**.
-4. **Paste**.
-5. **Cut**.
-6. **Toggle terminal view**: Shows the terminal. After clicking on it, you will notice the icon changes as well as the code editor disappearing. Clicking on the new icon restores the code editor and removes the terminal from the main view. 
-7. Show **issues** detected inside the current file.
->[!NOTE]
->Note that the terminal cannot execute interactive CLI apps, which means that after running a command you won't be able to give any new input until the command fully finished executing. This is due to the limitations of the tkterminal library.
-
-### Top bar
-On the top bar, we have 3 buttons, if you click one of them, a group of other buttons will appear in a spare menu.
-1. File
+**1. File**
+---
 * **New file**: Discards all unsaved changes and creates a brand new, unnamed file.
 * **Open file**: Discards all unsaved changes and opens an existing file on the system.
 * **Save**: Saves the current file.
 * **Save As**: Saves the current file with a brand new name.
-2. Task
+* **Close current Tab**: Closes current tab.
+
+**2. View**
+---
+* **File Manager**: This is a toggle button, it will either enable or disable the file manager sidebar.
+* **Toggle Code/Terminal view**: Switches back and forth between the terminal and code view.
+
+**3. Task**
+---
 * **Run**: Toggles terminal view and executes a python file for debugging purposes.
 * **Run without debugger**: Only used for GUI applications. It will execute a python file but won't show a debugger. Useful to see the app run from a user-perspective.
 * **Build project**: Asks you to open a build template to start compiling your project in the background. [See how to make a build template](#Building-your-project)
-* **Open a new terminal window**: Opens Antimatter's built-in terminal inside a brand new window.
-3. Tools
-* **Open Documentation**: Will redirect you to this Wiki :D
+* **Find issues**: Will scan the current script and give you a summary of all issues it got.
+> [!Note]
+> Issues finder won't work if **Pyflakes** isn't installed.
+
+**4. Tools**
+---
 * **Configure Project**: Creates and activates a .venv environment
 * **Update Antimatter**: Only checks for updates, the update must still be done manually... the old school way.
-* **Reconnect to discord**: Refreshes the Discord rich presence connection.
+* **Refresh RPC**: Refreshes the Discord rich presence connection.
 
 ## Getting into the workflow
 After learning what each feature of Antimatter does, it is time to get you into the workflow. Let's make a simple "Hello World" script to apply our knowledge.
@@ -125,7 +126,7 @@ root.title("Hello world template in Tkinter")
 hi = tk.Label(root, text="Hello World")
 hi.pack()
 
-# This mainloop ensures the window doesn't disappear the second we launch it
+# This loop ensures that the window won't disappear the second we launch it
 root.mainloop()
 ```
 
@@ -134,10 +135,10 @@ After that, save your file by going to `File > Save As` and give it a name.
 ### Test the script
 Now its time to test our script !
 
-Go to `Task > Run` or just press `F5` on your keyboard and Ta-Da ! We successfully made a Python script inside of Antimatter for the 1st time. Huge achievement isn't it ?
+Go to `Task > Run` or press `F5` on your keyboard, then select your script and Ta-Da ! We successfully made a Python script inside of Antimatter for the 1st time. Huge achievement isn't it ?
 
 ## Keyboard Shortcuts that can come in handy
-Did I mention a keyboard shortcut like `F5` earlier ? Well, time to teach you some life saving keyboard shortcuts you need to know. This will save you a lot of time _(And apparently, this makes you a pro programmer.. Shhhhh no one needs to hear that....)_
+Did I mention a keyboard shortcut like `F5` earlier ? Well, time to teach you some time-saving keyboard shortcuts you need to know. This will save you a lot of time _(And apparently, this makes you a pro programmer.. Shhhhh no one needs to hear that....)_
 
 * New File:`Ctrl + N`
 * Open File:`Ctrl + O`
@@ -145,7 +146,10 @@ Did I mention a keyboard shortcut like `F5` earlier ? Well, time to teach you so
 * Save File As:`Ctrl + Shift + S `
 * Run:`F5`
 * Compile script:`Ctrl + F5`
-* Toggle terminal view: `Ctrl + T`
+* Toggle terminal/code view: `Ctrl + T`
+* Switch tabs: `Ctrl + Tab`
+* Toggle file manager sidebar: `Ctrl + B`
+* Find Issues: `Ctrl + I`
 
 ## Building your project
 I did mention before that Antimatter can build your projects for you. All you need to do is to create a build template, which saves you time from manually typing the command inside your terminal.
@@ -155,19 +159,22 @@ I did mention before that Antimatter can build your projects for you. All you ne
 2. Write inside that text file your usual pyinstaller command (or whatever compiler your use).
 3. Save it and you're done. Next time you want to build, press `Ctrl + F5` and select your build template.
 
-Looks like a joke, but its incredibly useful and powerful.. In the meantime, you will not be able to do anything inside Antimatter, it is a security feature designed to prevent file corruption during the building process.
+Looks like a joke, but its incredibly useful and powerful.. While it is compiling, the IDE will freeze. We are aware of this and it is an intentional security feature designed to prevent you from editing the script while its building the executable.
 
-Once done, Antimatter should tell you if the compile went successful or not. In case it failed, it will give you the most recent traceback for you to analyze and understand what went wrong.
+Once done, Antimatter should tell you if the compile went successful or not. In case it failed, it will tell what went wrong so you can analyze and find the problem.
 
 ## A few more tips
 These are a few more tips I can give to help you get the most out of Antimatter to improve your workflow:
-- Keep checking for **updates**. I can't stand not telling people to do that, there is no need to keep coming to the repo to manually check for updates, you can check right inside of Antimatter by going to `Tools > Update Antimatter`. 
-_**SPOILER ALERT**: That feature only checks if there is an update, it doesn't install it for you. You still have to manually reclone the repository in case there is a pending update._
+>[!tip]
+> Keep checking for **updates**. I can't stand not telling people to do that, there is no need to keep coming to the repo to manually check for updates, you can check right inside of Antimatter by going to `Tools > Update Antimatter`. 
+> That feature only checks if there is an update, it doesn't install it for you. You still have to manually reclone the repository in case there is a pending update._
 
-- If you're on Linux, then you have full control of Antimatter. You can tweak every aspect of it and even make it look like a totally different code editor. All you need is some Python knowledge and a bit of brain power. 
-You can start right off by checking out the content of `main.py` and `codeview.py`.. _If you really like your changes, you can suggest a feature you made by making a **Pull request**. Check out our **Code of Conduct (CoC)** for more info about the guidelines of creating a Pull request._
+>[!tip]
+>If you're on Linux, then you have full control of Antimatter. You can tweak every aspect of it and even make it look like a totally different code editor. All you need is some Python knowledge and a bit of brain power. 
+>You can start right off by checking out the content of `main.py` and `codeview.py`.. If you really like your changes, you can suggest a feature you made by making a **Pull request**. Check out our **Code of Conduct (CoC)** for more info about the guidelines of creating a Pull request.
 
-- This software is **in development**, nothing is perfect **yet**. You can come across an issue, but it is most likely going to be fixed in a future release.
+> [!note]
+> As said earlier, this software is **in development**, nothing is perfect **yet**. You can come across an issue, but it is most likely going to be fixed in a future release.
 
 
 This is all for now, we hope you enjoy Antimatter !
