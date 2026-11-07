@@ -1,2 +1,1 @@
-# The Antimatter Wiki !
-## Everything you need to know about Antimatter, suitable for experts and beginners.
+Visit https://antimatter.codelyteam.com/#wiki for a better reading experience of this wiki.
