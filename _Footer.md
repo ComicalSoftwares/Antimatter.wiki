@@ -1,1 +1,1 @@
-Visit https://antimatter.codelyteam.com/#wiki for a better reading experience of this wiki.
+Visit https://antimatter.codelyteam.com/#docs/Quick-Start-Guide for a better reading experience of this wiki.
