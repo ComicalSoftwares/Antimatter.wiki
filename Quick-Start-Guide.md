@@ -67,8 +67,6 @@ If you still need to know how to do it then:
 ## Antimatter's features
 Now that we're done installing the software, it is time to actually learn how does it work. From what you can see, we have a code editor, tabs so you can quickly switch from file to file, and a file manager. Also let's not forget the top bar
 
-<img width="1920" height="680" alt="image" src="https://github.com/user-attachments/assets/477675be-ef72-48d5-b032-59e98b7b3505" />
-
 On the top bar, we have 4 dropdown buttons, if you click one of them, a group of other buttons will appear in a spare menu.
 
 **1. File**
