@@ -7,7 +7,7 @@ Welcome to **Antimatter**, the lightweight and blazing fast IDE made for python 
 Well, turns out you don't need to be a genius to understand how it works. I've taken the time to make Antimatter as user-friendly as possible, as well as documenting every single function and explaining their jobs.
 
 > [!WARNING]
-> Since the software is still in it's early Alpha stage, it is better to use it for non-important projects as the IDE could have missing features depending on your workflow or just be straight unstable or have bugs we didn't notice/fix yet. Also expect a slight learning curve for streamlined workflow.
+> Since the software is still in the **BETA** stage, it is better to use it for non-important projects as the IDE could have missing features depending on your workflow or just be unstable and/or have bugs that we didn't notice/fix yet. Also expect a _slight_ learning curve for streamlined workflow.
 
 # Installation
 To get started, you need to install Antimatter. This changes radically depending on your operating system (Windows / Linux).
@@ -17,25 +17,28 @@ To get started, you need to install Antimatter. This changes radically depending
 > 
 > You can still try figuring it out. But we won't provide any form of support and any bug report from that OS will not be taken into consideration.
 
+> [!Warning]
+> **We stopped supporting Windows** for the moment. New releases might not feature an installer anymore until someone maintains the installer again.
+
 ### For Linux
 
-On Linux, you can build the software from source. This can take a bit of time, but we're working on making an installer to do it for you in order to save you time, it is expected to see the installer being bundled with the next versions of Antimatter soon (Maybe when we pass to the beta stage or later). A Flatpak version of the application will also come soon once the IDE finally reaches the Beta stage.
+On Linux, you can build the software from source. This can take a bit of time, but you can also use the new Flatpak version of the application (which is limited) or use the executable bundled with the latest release.
 
-Anyways, here are the steps you need to take in order to install Antimatter on your Linux distribution:
+Anyways, here are the steps you need to take in order to build Antimatter from source on your Linux desktop:
 
 #### Building from source:
 1. Install **Git** or **Download the source code** from Github:
     - To install Git, run the following command:
       - For **Redhat-based** distros (like Fedora): `sudo dnf install git`
       - For **Ubuntu-based** distros (Like Linux Mint or Zorin): `sudo apt install git`
-    - To download the source code from Github, go to the main page of the repository, then click "Code" and select "Download Zip".
+    - To download the source code from GitHub, go to the main page of the repository, then click "Code" and select "Download Zip".
 2. After installing Git, clone the repository using the following command: `git clone https://github.com/ComicalSoftwares/Antimatter.git`
-    > If you downloaded the source code manually from Github, simply unzip the .zip file you got.
+    > If you downloaded the source code manually from GitHub, simply unzip the `.zip` file that you got.
 3. Once you got the files, move them wherever you want or keep them where they are. It doesn't matter just open the source code's folder and open a new terminal inside that directory.
 4. Inside that terminal, install the required dependencies by running the following command: 
 
 ```bash
-pip install pyinstaller PyQt6 pyflakes Pillow pypresence
+pip install PyQt6 pyflakes Pillow pypresence python-lsp-server
 ```
 
 There might be missing dependencies so make sure to try and launch "main.py" to make sure you have everything.
@@ -44,10 +47,10 @@ There might be missing dependencies so make sure to try and launch "main.py" to 
 [Desktop Entry]
 Type=Application
 Name=Antimatter
-Exec=python3 /home/YOU/Antimatter/Application/main.py # Replace this line by the path to main.py
-Icon=/home/YOU/Antimatter/Application/AppIcon.png # Replace this line by the path to AppIcon.png
+Exec=python3 /home/YOU/Antimatter/main.py # Replace this line by the path to main.py
+Icon=/home/YOU/Antimatter/AppIcon.png # Replace this line by the path to AppIcon.png
 Terminal=false
-StartupWMClass=com.comicalsoftwares.antimatter
+StartupWMClass=io.github.comicalsoftwares.antimatter
 Category=Development;IDE
 ```
 You can also simply use the one inside the cloned folder, just make sure to move it to this directory `~/.local/share/applications/`
@@ -73,6 +76,7 @@ On the top bar, we have 4 dropdown buttons, if you click one of them, a group of
 ---
 * **New file**: Discards all unsaved changes and creates a brand new, unnamed file.
 * **Open file**: Discards all unsaved changes and opens an existing file on the system.
+* **Open Folder**: Opens a specific folder only on the file manager.
 * **Save**: Saves the current file.
 * **Save As**: Saves the current file with a brand new name.
 * **Close current Tab**: Closes current tab.
@@ -85,17 +89,18 @@ On the top bar, we have 4 dropdown buttons, if you click one of them, a group of
 **3. Task**
 ---
 * **Run**: Toggles terminal view and executes a python file for debugging purposes.
-* **Run without debugger**: Only used for GUI applications. It will execute a python file but won't show a debugger. Useful to see the app run from a user-perspective.
 * **Build project**: Asks you to open a build template to start compiling your project in the background. [See how to make a build template](#Building-your-project)
 * **Find issues**: Will scan the current script and give you a summary of all issues it got.
-> [!Note]
-> Issues finder won't work if **Pyflakes** isn't installed.
+> [!Important]
+> Make sure that `pyflakes` is installed or else the "Issues finder" feature won't work.
 
 **4. Tools**
 ---
 * **Configure Project**: Creates and activates a .venv environment
-* **Update Antimatter**: Only checks for updates, the update must still be done manually... the old school way.
-* **Refresh RPC**: Refreshes the Discord rich presence connection.
+* **Check for updates**: Only checks for updates, the update must still be done manually... the old school way.
+* **Refresh Discord RPC**: Refreshes the Discord rich presence connection.
+* **Set custom RPC status**: Sets the text you provided in the prompt as your current RPC details
+* **About Antimatter**: Shows information about the softwares. Mainly the version, license and credits.
 
 ## Getting into the workflow
 After learning what each feature of Antimatter does, it is time to get you into the workflow. Let's make a simple "Hello World" script to apply our knowledge.
@@ -109,9 +114,12 @@ You can skip this step and start typing right away, or if you're a psychopath.. 
 Lets make something simple. I've made 2 starter templates, they're both simple and easy to understand. One says "Hello World" inside the terminal, the other one says it inside a Tkinter window.
 
 Type manually or copy-paste one of them:
+
+**Template A:**
 ```python
 print("Hello World")
 ```
+**Template B:**
 ```python
 # Let's import Tkinter
 import tkinter as tk
@@ -148,6 +156,8 @@ Did I mention a keyboard shortcut like `F5` earlier ? Well, time to teach you so
 * Switch tabs: `Ctrl + Tab`
 * Toggle file manager sidebar: `Ctrl + B`
 * Find Issues: `Ctrl + I`
+* Find: `Ctrl + F`
+* Find and Replace: `Ctrl + R`
 
 ## Building your project
 I did mention before that Antimatter can build your projects for you. All you need to do is to create a build template, which saves you time from manually typing the command inside your terminal.
@@ -168,7 +178,7 @@ These are a few more tips I can give to help you get the most out of Antimatter 
 > That feature only checks if there is an update, it doesn't install it for you. You still have to manually reclone the repository in case there is a pending update._
 
 >[!tip]
->If you're on Linux, then you have full control of Antimatter. You can tweak every aspect of it and even make it look like a totally different code editor. All you need is some Python knowledge and a bit of brain power. 
+>If you're on Linux, then you have full control of Antimatter since you basically **can own a copy of the source code**. You can tweak every aspect of it and even make it look like a totally different code editor. All you need is some Python knowledge and a bit of brain power. 
 >You can start right off by checking out the content of `main.py` and `codeview.py`.. If you really like your changes, you can suggest a feature you made by making a **Pull request**. Check out our **Code of Conduct (CoC)** for more info about the guidelines of creating a Pull request.
 
 > [!note]
