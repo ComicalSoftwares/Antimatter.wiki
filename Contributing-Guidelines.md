@@ -1,40 +1,37 @@
-It is important to know how can you contribute and make Antimatter a better IDE for all of us !
+# Contributing Guidelines
 
-This page explains exactly what can you do for us and what kind of contributions make your PR (**P**ull **R**equest) closed.
+Thank you for helping make Antimatter a better, faster, and more stable IDE for everyone! 
 
-## Behaviour
-Before touching the code, we need to make sure that **respect, clarity and transparency** are values that everyone should have.
+## Code of Conduct
+Respect, clarity, and transparency are core values of this project.
+Read our [code of conduct](https://github.com/ComicalSoftwares/Antimatter/blob/main/Code_Of_Conduct.md) for more.
+>[!Important]
+>Any comments or code submissions that are disrespectful, racist, or threatening will result in a closed Pull Request and a potential repository ban. Please keep interactions professional.
 
-Code comments that are **disrespectful, racist or threatening** will make your Pull Request closed (and could block you from the repo)
+## What We're Looking For
+Antimatter prioritizes stability, performance, and maintainability across devices. Big, complex features are generally discouraged unless if they are labeled as absolute must-haves. 
 
-Please stay respectful and transparent during your work
+**Encouraged contributions:**
+* **Bugfixes:** Fixing crashes or unexpected behavior.
+* **Code Improvements:** Refactoring code for better readability and structure (highly encouraged).
+* **Feature Improvements:** Optimizing existing features with better methods.
 
-## What kind of contributions can you make ?
->[!IMPORTANT]
->Pull request that add new **big features** that require a lot of work will be closed. We want to make sure that the code is maintainable by everyone.
+**What might get your PR closed:**
+* **New Features:** Unsolicited major features. 
+* **Blindly AI-Generated Code:** AI assistance is allowed, but you must fully understand the code and match the project's style. Unverified snippets will be rejected.
+* **Unclear Additions:** Modifications that lack clear comments or are overly unreadable.
 
-Antimatter needs more bugfixes rather than new shiny features, remember, this project's goal is to make an editor that can run smoothly on any device and be as stable as possible.
+## How to Contribute
+Please follow these exact steps to submit your changes:
 
-A few examples of contributions that you can make:
-- **Bugfixes**: Fix a bug in the code that makes the IDE crash/not run a feature as intended.
-- **Code improvements**: Refactoring code while leaving things as they are is **highly demanded** (And can make your pull request be merged faster)
-- **Improvements for existing features**: Improving existing features by using better methods/practices is also another **highly demanded** type of contribution.
+1. Fork this repository.
+2. Clone your fork locally.
+3. Make your changes locally.
+4. Sync your fork with the upstream repository to fetch the latest changes.
+6. Push your branch to GitHub.
+6. Open a Pull Request (PR) explaining your changes, ensuring there are no merge conflicts.
 
-A few examples of contributions that will make **your PR closed**:
-- **New features**: You know nothing, alright ? (Just kidding). We don't want to have people add new features so we can see how to implement them ourselves instead. A few exceptions can be made if the features added is a **must-have**.
-- **Heavily AI-Generated snippets**: While this project is not anti-AI at all, we just don't trust AI that much to modify the code. If you're gonna use AI anyway, at least understand what is it giving you and make sure it follows the style used in the code.
-- **Unclear additions**: If the modifications lack clear comments explaining the change or if the added method is highly unreadable, then the PR will be closed with a note.
+>[!Warning]
+>Any PR with merge conflicts will be closed.
 
-## How to contribute
-Please follow the exact steps when trying to contriibute:
-1. Fork this repo
-2. Make a **new branch**
-3. Make your changes **locally**
-4. Push to github from your Git Client/terminal
-5. Make sure you have the latest changes (If not, then sync your fork)
-6. Create a PR explaining your changes
-
->[!WARNING]
->Please Make sure that there are no conflicts when merging.
-
-If you do all of this right, then BOOM ! Welcome among us.
+If you follow these steps, you're all set. Welcome aboard!
