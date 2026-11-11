@@ -174,12 +174,8 @@ Once done, Antimatter should tell you if the compile went successful or not. In 
 ## A few more tips
 These are a few more tips I can give to help you get the most out of Antimatter to improve your workflow:
 >[!tip]
-> Keep checking for **updates**. I can't stand not telling people to do that, there is no need to keep coming to the repo to manually check for updates, you can check right inside of Antimatter by going to `Tools > Update Antimatter`. 
-> That feature only checks if there is an update, it doesn't install it for you. You still have to manually reclone the repository in case there is a pending update._
-
->[!tip]
->If you're on Linux, then you have full control of Antimatter since you basically **can own a copy of the source code**. You can tweak every aspect of it and even make it look like a totally different code editor. All you need is some Python knowledge and a bit of brain power. 
->You can start right off by checking out the content of `main.py` and `codeview.py`.. If you really like your changes, you can suggest a feature you made by making a **Pull request**. Check out our **Code of Conduct (CoC)** for more info about the guidelines of creating a Pull request.
+> Keep checking for **updates**. I can't stand not telling people to do that, there is no need to keep coming to the repo to manually check for updates, you can check right inside of Antimatter by going to `Tools > Check for updates`. 
+> That feature only checks if there is an update, it doesn't install it for you. You still have to manually rebuild the project in case there is a pending update. Or.. use the Flatpak version and have it automatically update !
 
 > [!note]
 > As said earlier, this software is **in development**, nothing is perfect **yet**. You can come across an issue, but it is most likely going to be fixed in a future release.
