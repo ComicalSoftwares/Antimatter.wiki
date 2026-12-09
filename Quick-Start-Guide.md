@@ -33,12 +33,13 @@ Anyways, here are the steps you need to take in order to build Antimatter from s
       - For **Ubuntu-based** distros (Like Linux Mint or Zorin): `sudo apt install git`
     - To download the source code from GitHub, go to the main page of the repository, then click "Code" and select "Download Zip".
 2. After installing Git, clone the repository using the following command: `git clone https://github.com/ComicalSoftwares/Antimatter.git`
-    > If you downloaded the source code manually from GitHub, simply unzip the `.zip` file that you got.
+> [!tip]
+> If you downloaded the source code manually from GitHub, simply unzip the `.zip` file that you got.
 3. Once you got the files, move them wherever you want or keep them where they are. It doesn't matter just open the source code's folder and open a new terminal inside that directory.
 4. Inside that terminal, install the required dependencies by running the following command: 
 
 ```bash
-pip install PyQt6 pyflakes Pillow pypresence python-lsp-server
+pip install -r dependencies/linux.txt
 ```
 
 There might be missing dependencies so make sure to try and launch "main.py" to make sure you have everything.
@@ -102,6 +103,10 @@ On the top bar, we have 4 dropdown buttons, if you click one of them, a group of
 * **Set custom RPC status**: Sets the text you provided in the prompt as your current RPC details
 * **About Antimatter**: Shows information about the softwares. Mainly the version, license and credits.
 
+**5. Git**
+---
+* **Open Git Dashboard**: Opens a unified interface for git where you can clone, commit, stage, pull and push changes with ease.
+
 ## Getting into the workflow
 After learning what each feature of Antimatter does, it is time to get you into the workflow. Let's make a simple "Hello World" script to apply our knowledge.
 
@@ -111,7 +116,7 @@ To get started into Python development. We obviously need to create a file so we
 You can skip this step and start typing right away, or if you're a psychopath.. then go to `File > New file`
 
 ### Start scripting
-Lets make something simple. I've made 2 starter templates, they're both simple and easy to understand. One says "Hello World" inside the terminal, the other one says it inside a Tkinter window.
+Lets make something simple. I've made 2 starter templates, they're both simple and easy to understand. One says "Hello World" inside the terminal, the other one says it inside a simple Tkinter window.
 
 Type manually or copy-paste one of them:
 
@@ -158,6 +163,7 @@ Did I mention a keyboard shortcut like `F5` earlier ? Well, time to teach you so
 * Find Issues: `Ctrl + I`
 * Find: `Ctrl + F`
 * Find and Replace: `Ctrl + R`
+* Open Git Dashboard: `Ctrl + G`
 
 ## Building your project
 I did mention before that Antimatter can build your projects for you. All you need to do is to create a build template, which saves you time from manually typing the command inside your terminal.
@@ -178,7 +184,7 @@ These are a few more tips I can give to help you get the most out of Antimatter 
 > That feature only checks if there is an update, it doesn't install it for you. You still have to manually rebuild the project in case there is a pending update. Or.. use the Flatpak version and have it automatically update !
 
 > [!note]
-> As said earlier, this software is **in development**, nothing is perfect **yet**. You can come across an issue, but it is most likely going to be fixed in a future release.
+> As said earlier, this software is **in development**, nothing is perfect **yet**. You can come across an issue, but it is most likely going to be fixed in a future release. You can still open an issue so we fix it as soon as possible, or contribute if you know how to fix it by yourself.
 
 
 This is all for now, we hope you enjoy Antimatter !
