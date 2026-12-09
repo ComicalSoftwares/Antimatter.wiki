@@ -73,14 +73,14 @@ We recommend to use `Git` to version control your fork/clone and to manage the p
 > [!Warning]
 > If you don't have `Git` yet, please install it first then resume.
 
-#### Fork the repository first
+### Fork the repository first
 > [!Note]
 > Do not go directly to cloning, please fork first or else you'll have issues when opening a PR
 1. Go to the `code` tab in the repository
 2. Click "Fork"
 3. Create the fork
 
-#### Clone your fork locally
+### Clone your fork locally
 Make sure `Git` is installed.
 ```bash
 git
@@ -93,7 +93,7 @@ git clone https://github.com/username/Antimatter.git
 ```
 A new folder called "Antimatter" should appear depending on where you ran the command.
 
-#### Install dependencies
+### Install dependencies
 Go to `dependencies/` and open a terminal to run this command:
 ```bash
 pip install -r requirements.txt
@@ -104,8 +104,8 @@ pip install -r linux.txt
 ```
 This avoids the `pywinpty` dependency install since it is windows-only
 
-### Testing and running
-#### Testing full project
+## Testing and running
+### Testing full project
 All contributors are advised to test their changes before submitting a PR.
 To test your changes go to the `src/` folder and run:
 ```bash
@@ -117,7 +117,7 @@ python main.py
 ```
 > [!Important]
 > Always test changes from `src/` folder, never from the root directory.
-#### Testing flathub build only
+### Testing flathub build only
 > [!Note]
 > Testing flathub builds only works on Linux. You simply can't do that on windows unless if using `wsl` or a Virtual Machine.
 Start by gathering `flatpak-builder`, then run:
@@ -125,14 +125,14 @@ Start by gathering `flatpak-builder`, then run:
 flatpak-builder --install --user --repo=repo build Flatpak/io.github.comicalsoftwares.antimatter.json --force-clean
 ```
 ## Pushing/Pulling changes and keeping forks updated
-#### Syncing forks & Pulling remote changes
+### Syncing forks & Pulling remote changes
 Antimatter can be really active time to time, so make sure to always have the latest commits pushed to the repo by checking your github fork. If you're behind with a few commits then please "Sync" your fork then on your terminal run (from the Antimatter folder):
 ```bash
 git pull
 ```
 Make sure to fix conflicting changes and stuff before continuing your work/submitting a PR.
 
-#### Pushing to your fork
+### Pushing to your fork
 Every time when you finish implementing/fixing, run these commands to push your changes to your own fork:
 ```bash
 git add .
@@ -191,7 +191,7 @@ Every translation file has a key and a string, the key **must not be changed** (
 > [!NOTE]
 > This is just an example extracted from the `src/locales/en.json` file. This is NOT a real template.
 
-#### Adding a new language to Antimatter
+### Adding a new language to Antimatter
 It's actually very easy to translate Antimatter into another language.
 
 1. Start by copying the `en.json` file in `src/locales/`.
