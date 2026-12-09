@@ -1,1 +1,1 @@
-Visit https://antimatter.codelyteam.com/#docs/Quick-Start-Guide for a better reading experience of this wiki.
+Go to https://comicalsoftwares.github.io/Antimatter/#docs/ for a better experience and more unified version of this wiki.
